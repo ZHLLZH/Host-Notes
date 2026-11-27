@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cherry Blossoms</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f6f6f6;
+}
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 15px;
+    background: #ffffff;
+}
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 60px;
+    padding: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+}
+button {
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+.copy-btn {
+    background: #2c7be5;
+    color: white;
+    border: none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Cherry Blossoms</h1>
+<p style="color:#666; margin-top:-10px;">Host note</p>
+
+<textarea id="msgCherry">The cherry trees are in blossom in Christchurch. Harper Avenue, along Hagley Park, is a good spot to see them, and it's popular with visitors.</textarea>
+<button class="copy-btn" onclick="copyText('msgCherry')">Copy message</button>
+</div>
+
+<script>
+function fitTextarea(t) {
+    t.style.height = 'auto';
+    t.style.height = (t.scrollHeight + 2) + 'px';
+}
+const ta = document.getElementById('msgCherry');
+fitTextarea(ta);
+ta.addEventListener('input', () => fitTextarea(ta));
+window.addEventListener('resize', () => fitTextarea(ta));
+
+function copyText(id) {
+    const textArea = document.getElementById(id);
+    textArea.select();
+    textArea.setSelectionRange(0, 99999);
+    document.execCommand("copy");
+}
+</script>
+</body>
+</html>
