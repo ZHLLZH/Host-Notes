@@ -85,6 +85,16 @@ button {
     border: none;
 }
 
+.category input[type="text"],
+.category select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    font-size: 16px;
+    margin-top: 4px;
+}
+
 .hidden {
     display: none;
 }
@@ -190,6 +200,38 @@ The cherry trees are in blossom in Christchurch. Harper Avenue, along Hagley Par
         </textarea>
         <button class="copy-btn" onclick="copyText('msgCherry')">Copy message</button>
     </div>
+<div class="category">
+        <h3>Partial refund – disruption outside my control</h3>
+        <label>What happened
+            <select id="rfType" onchange="applyRefundPreset()">
+                <option value="checkin">Delayed check-in</option>
+                <option value="water">Water outage</option>
+                <option value="internet">Internet outage</option>
+                <option value="power">Power outage</option>
+                <option value="other">Other</option>
+            </select>
+        </label>
+        <label>Issue (wording in the message)
+            <input type="text" id="rfIssue" oninput="buildRefund()">
+        </label>
+        <label>Cause
+            <input type="text" id="rfCause" oninput="buildRefund()">
+        </label>
+        <label>Refund amount (NZ$)
+            <input type="text" id="rfAmount" value="30" inputmode="decimal" oninput="buildRefund()">
+        </label>
+        <label>When I was notified
+            <select id="rfNotice" onchange="buildRefund()">
+                <option value="yesterday">Yesterday</option>
+                <option value="this morning">This morning</option>
+                <option value="today">Today</option>
+                <option value="short">At short notice</option>
+                <option value="none">Not notified in advance</option>
+            </select>
+        </label>
+        <textarea id="msgRefund"></textarea>
+        <button class="copy-btn" onclick="copyText('msgRefund')">Copy message</button>
+    </div>
         <div class="category">
             <h3>Issues / damage / cleaning</h3>
             <textarea id="msgIssue">
@@ -282,6 +324,48 @@ document.querySelectorAll('#messageTab textarea').forEach(t => {
 });
 
 window.addEventListener('resize', fitAllTextareas);
+
+// Partial refund template
+const refundPresets = {
+    checkin:  { issue: "delayed check-in", cause: "The roadworks", expected: "the arrival you were expecting" },
+    water:    { issue: "water outage", cause: "The water maintenance work", expected: "what you were expecting" },
+    internet: { issue: "internet outage", cause: "The internet provider's outage", expected: "what you were expecting" },
+    power:    { issue: "power outage", cause: "The power cut", expected: "what you were expecting" },
+    other:    { issue: "", cause: "", expected: "what you were expecting" }
+};
+
+function applyRefundPreset() {
+    const p = refundPresets[document.getElementById('rfType').value];
+    document.getElementById('rfIssue').value = p.issue;
+    document.getElementById('rfCause').value = p.cause;
+    buildRefund();
+}
+
+function buildRefund() {
+    const p = refundPresets[document.getElementById('rfType').value];
+    const issue = document.getElementById('rfIssue').value.trim() || "[issue]";
+    const cause = document.getElementById('rfCause').value.trim() || "[The cause]";
+    const amount = document.getElementById('rfAmount').value.trim() || "[amount]";
+    const notice = document.getElementById('rfNotice').value;
+
+    // "The roadworks were" / "The power cut was"
+    const lastWord = cause.split(/\s+/).pop();
+    const verb = /[^s']s$/i.test(lastWord) ? "were" : "was";
+
+    let noticeText;
+    if (notice === "none") noticeText = "and I wasn't notified in advance";
+    else if (notice === "short") noticeText = "and I was only notified at short notice";
+    else noticeText = "and I was only notified " + notice;
+
+    const t = document.getElementById('msgRefund');
+    t.value = "As discussed, I've sent you a NZ$" + amount + " partial refund for the " + issue + ". " +
+        cause + " " + verb + " outside my control, " + noticeText + ". " +
+        "Still, I know it wasn't " + p.expected + ", so I'd like to offer this as a small gesture of goodwill. " +
+        "Thank you for your patience and understanding. I hope you enjoy the rest of your stay! Lily.";
+    fitTextarea(t);
+}
+
+applyRefundPreset();
 
 function generateReview() {
     const name = document.getElementById('guestName').value.trim();
