@@ -309,6 +309,15 @@ Lily
             <button class="copy-btn" onclick="copyText('msgParty')">Copy message</button>
         </div>
 
+        <div class="category">
+            <h3>Things to do nearby</h3>
+            <label>Guest name
+                <input type="text" id="nearbyName" placeholder="e.g. Anna" oninput="buildNearby()">
+            </label>
+            <textarea id="msgNearby"></textarea>
+            <button class="copy-btn" onclick="copyText('msgNearby')">Copy message</button>
+        </div>
+
     </div>
 
 </div>
@@ -357,6 +366,35 @@ function buildParty() {
 }
 
 buildParty();
+
+// Things to do nearby message
+function buildNearby() {
+    const name = document.getElementById('nearbyName').value.trim();
+    const t = document.getElementById('msgNearby');
+    t.value = (name ? "Hi " + name + "!" : "Hi there!") + " Thanks for asking. Papanui is a great base, and lots is close by:\n\n" +
+        "Right nearby\n" +
+        "- Northlands Shopping Centre: shops, cafes and supermarkets, just a short walk or drive away\n" +
+        "- Papanui Road cafes and restaurants, plus Merivale a little closer to town for dining\n\n" +
+        "10–15 minutes' drive\n" +
+        "- Willowbank Wildlife Reserve: see kiwi and other native birds up close\n" +
+        "- International Antarctic Centre (by the airport): great for kids and adults\n" +
+        "- Mona Vale gardens and Riccarton Bush: lovely spots for a walk\n" +
+        "- Botanic Gardens and Hagley Park: beautiful in summer\n" +
+        "- City centre: Riverside Market, the heritage tram, punting on the Avon and the Margaret Mahy Playground\n\n" +
+        "20–40 minutes' drive\n" +
+        "- Orana Wildlife Park: open-range zoo, a big hit with families\n" +
+        "- Christchurch Gondola: amazing views over the city and harbour\n" +
+        "- New Brighton or Sumner beaches\n\n" +
+        "Day trips\n" +
+        "- Akaroa (about 1.5 hrs): beautiful harbour town, dolphin cruises\n" +
+        "- Hanmer Springs (about 1.5 hrs): hot pools\n\n" +
+        "Enjoy your stay!\n" +
+        "Regards,\n" +
+        "Lily.";
+    fitTextarea(t);
+}
+
+buildNearby();
 
 // Door lock Wi-Fi message
 function buildWifi() {
